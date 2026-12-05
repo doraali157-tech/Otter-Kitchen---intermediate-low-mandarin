@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#233f36"><title>Otter Kitchen</title><link rel="icon" href="data:,"><link rel="stylesheet" href="counter.css"></head>
+<body><p id="load-status" role="status"><ruby>正在开课<rt>zhèngzài kāikè</rt></ruby>…</p><header><div class="brand"><i aria-hidden="true">♨</i><strong id="brand"></strong></div><div id="settings"></div></header>
+<main><div class="top"><div><small id="recipeLabel"></small><div class="dishHeading"><h1 id="dish"></h1><details id="scriptChoice" hidden><summary id="scriptSummary">Character script</summary><div id="scriptOptions"></div></details></div></div></div>
+<section id="lessonPanel" hidden></section><section id="station"><canvas id="world"></canvas><div class="scene-tag"><span aria-hidden="true">●</span> <b id="stationName"></b></div><div id="gesture" aria-hidden="true"></div><div id="finish" hidden>♨</div></section>
+<section class="ticket"><div class="step"><small id="count"></small><h2 id="action"></h2></div><div class="instructions"><div id="hint" role="status"></div><div class="track"><div id="bar"></div></div></div></section>
+<footer><button id="servedReview" hidden></button><button id="lessonBtn"></button><button id="retry"></button><button id="restart"></button><button id="sound" aria-pressed="true"></button></footer></main>
+<script>
+(async () => {
+  const status = document.getElementById('load-status');
+  const load = src => new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.onload = resolve;
+    script.onerror = () => { script.remove(); reject(new Error(src)); };
+    script.src = src;
+    document.body.append(script);
+  });
+  try {
+    for (const src of ['vendor/three.min.js','words.js','art/surfaces.js','models.js','contact.js','lesson.js','canvas-renderer.js','game.js']) {
+      try { await load(src); }
+      catch { await load(src + '?retry=1'); }
+    }
+    if (!document.querySelector('[data-lesson="go"]')) throw new Error('course startup');
+    status.remove();
+  } catch (e) {
+    status.textContent = 'Could not open ' + e.message + '. Open this folder in a browser and reload.';
+  }
+})();
+</script></body></html>
